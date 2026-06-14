@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #9667E0;
+  --color-secondary: #72DDF7;
+  --color-navy: #1A1033;
+  --color-muted: #7A6F9A;
+  --color-lavender: #4A3F6B;
+  --color-soft-purple: #C1A6F0;
+  --color-off-white: #FAFAFE;
+  
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-ui: 'Poppins', sans-serif;
+}
+
+@layer base {
+  :root {
+    background-color: var(--color-off-white);
+    color: var(--color-navy);
+    font-family: var(--font-body);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+  
+  body {
+    background-color: var(--color-off-white);
+    color: var(--color-navy);
+  }
+}
+
+/* Custom Gradients */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--color-primary), #8090F1);
+}
+
+.text-gradient-primary {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
