@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
-import { Gift, Search, Heart, ShoppingBag, Menu } from 'lucide-react';
+import { Gift, Search, Heart, ShoppingBag, Menu, Settings } from 'lucide-react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useCart } from '@/context/CartContext';
 import { motion } from 'framer-motion';
 import { MobileMenu } from './MobileMenu';
 
 const navItems = [
   { label: 'Home', to: '/' },
-  { label: 'Shop', to: '/shop' }
+  { label: 'Shop', to: '/shop' },
+  { label: 'Admin', to: '/admin/products' },
 ];
 
 function IconButton({ icon: Icon, onClick, className = '', badge }) {
@@ -30,6 +32,7 @@ function IconButton({ icon: Icon, onClick, className = '', badge }) {
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const { cartCount } = useCart();
 
   return (
     <>
@@ -72,7 +75,7 @@ export function Header() {
           <div className="flex items-center gap-2.5">
             <IconButton icon={Search} className="hidden md:flex bg-[#9667E0]/10" />
             <IconButton icon={Heart} className="hidden md:flex bg-[#9667E0]/10" />
-            <IconButton icon={ShoppingBag} className="bg-gradient-primary" badge={0} onClick={() => navigate('/cart')} />
+            <IconButton icon={ShoppingBag} className="bg-gradient-primary" badge={cartCount} onClick={() => navigate('/cart')} />
             <IconButton
               icon={Menu}
               className="md:hidden bg-[#9667E0]/10 !text-[#1A1033]"

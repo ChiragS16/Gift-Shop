@@ -1,23 +1,45 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { LandingPage } from '@/pages/LandingPage';
 import { ProductsLayout } from '@/pages/Products/ProductsLayout';
 import { ProductDetails } from '@/pages/Products/ProductDetails';
 import { ProductBuilder } from '@/pages/Admin/ProductBuilder';
+import { AdminProductList } from '@/pages/Admin/AdminProductList';
+import { AdminOrders } from '@/pages/Admin/AdminOrders';
 import { CartPage } from '@/pages/Cart/CartPage';
+import { CartProvider } from '@/context/CartContext';
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 2, // 2 minutes
+      refetchOnWindowFocus: false,
+    },
+  },
+});
 
 function AnimatedRoutes() {
   const location = useLocation();
   return (
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
+        {/* Customer Routes */}
         <Route path="/" element={<LandingPage />} />
         <Route path="/shop" element={<ProductsLayout />} />
-        <Route path="/shop/:productId" element={<ProductDetails />} />
-        <Route path="/admin" element={<ProductBuilder />} />
+        <Route path="/shop/:slug" element={<ProductDetails />} />
         <Route path="/cart" element={<CartPage />} />
+
+        {/* Admin Routes */}
+        <Route path="/admin/products" element={<AdminProductList />} />
+        <Route path="/admin/products/new" element={<ProductBuilder />} />
+        <Route path="/admin/products/:id/edit" element={<ProductBuilder />} />
+        <Route path="/admin/orders" element={<AdminOrders />} />
+
+        {/* Legacy redirect */}
+        <Route path="/admin" element={<AdminProductList />} />
       </Routes>
     </AnimatePresence>
   );
@@ -25,15 +47,19 @@ function AnimatedRoutes() {
 
 function App() {
   return (
-    <Router>
-      <div className="min-h-screen flex flex-col bg-off-white text-navy font-body overflow-x-hidden">
-        <Header />
-        <main className="flex-grow">
-          <AnimatedRoutes />
-        </main>
-        <Footer />
-      </div>
-    </Router>
+    <QueryClientProvider client={queryClient}>
+      <CartProvider>
+        <Router>
+          <div className="min-h-screen flex flex-col bg-off-white text-navy font-body overflow-x-hidden">
+            <Header />
+            <main className="flex-grow">
+              <AnimatedRoutes />
+            </main>
+            <Footer />
+          </div>
+        </Router>
+      </CartProvider>
+    </QueryClientProvider>
   );
 }
 

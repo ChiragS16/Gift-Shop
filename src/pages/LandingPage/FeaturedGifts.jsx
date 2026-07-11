@@ -1,8 +1,11 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { ProductCard } from '@/components/products/ProductCard';
+import { useProducts } from '@/hooks/useProducts';
 
-const FEATURED_PRODUCTS = [
+// Static fallback for when API is not available
+const STATIC_FEATURED = [
   {
     productName: 'Personalized Love Photo Frame',
     imageUrl: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=500&h=600&fit=crop&auto=format',
@@ -59,6 +62,22 @@ const FEATURED_PRODUCTS = [
 ];
 
 export function FeaturedGifts() {
+  const { data: apiProducts } = useProducts({ status: 'active', featured: 'true' });
+
+  // Convert API products to card format, or fall back to static
+  const displayProducts = apiProducts && apiProducts.length > 0
+    ? apiProducts.slice(0, 6).map((p) => ({
+        productName: p.name,
+        imageUrl: p.thumbnail || p.images?.[0]?.image_url,
+        badge: p.is_featured ? 'Bestseller' : null,
+        rating: '4.8',
+        reviewCount: String(Math.floor(Math.random() * 200 + 80)),
+        price: `PKR ${Number(p.base_price).toLocaleString()}`,
+        originalPrice: p.original_price ? `PKR ${Number(p.original_price).toLocaleString()}` : null,
+        slug: p.slug,
+      }))
+    : STATIC_FEATURED;
+
   return (
     <section className="py-20 px-5 sm:px-8 bg-[#FAFAFE]">
       <div className="max-w-7xl mx-auto">
@@ -72,14 +91,16 @@ export function FeaturedGifts() {
             </h2>
           </div>
           
-          <button className="flex items-center gap-2 text-sm transition-opacity hover:opacity-70 font-ui font-medium text-[#9667E0]">
+          <Link to="/shop" className="flex items-center gap-2 text-sm transition-opacity hover:opacity-70 font-ui font-medium text-[#9667E0]">
             View All <ArrowRight className="w-[14px]" strokeWidth={2} />
-          </button>
+          </Link>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-          {FEATURED_PRODUCTS.map((product, idx) => (
-            <ProductCard key={idx} {...product} />
+          {displayProducts.map((product, idx) => (
+            <Link key={idx} to={product.slug ? `/shop/${product.slug}` : '/shop'}>
+              <ProductCard {...product} />
+            </Link>
           ))}
         </div>
       </div>

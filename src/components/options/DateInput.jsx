@@ -1,0 +1,24 @@
+import React from 'react';
+import { Calendar } from 'lucide-react';
+
+export function DateInput({ option, value, onChange, error }) {
+  return (
+    <div className="space-y-2">
+      <label className="block text-sm font-bold text-[#1A1033] uppercase tracking-wider">
+        {option.display_name}
+        {option.required && <span className="text-red-500 ml-1">*</span>}
+      </label>
+      <div className="relative">
+        <input
+          type="date"
+          value={value || ''}
+          onChange={(e) => onChange(option.id, e.target.value)}
+          className={`w-full px-4 py-3 rounded-xl border font-ui text-[#1A1033] focus:outline-none focus:ring-2 transition-all ${
+            error ? 'border-red-400 focus:ring-red-200' : 'border-[#D8CAF0] focus:ring-[#9667E0]/20 focus:border-[#9667E0]'
+          }`}
+        />
+      </div>
+      {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+    </div>
+  );
+}
