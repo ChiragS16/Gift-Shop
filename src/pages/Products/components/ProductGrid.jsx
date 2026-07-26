@@ -19,8 +19,8 @@ export function ProductGrid({ products = [] }) {
           <ProductCard
             productName={product.name}
             imageUrl={product.thumbnail || product.images?.[0]?.image_url}
-            price={`PKR ${Number(product.base_price).toLocaleString()}`}
-            originalPrice={product.original_price ? `PKR ${Number(product.original_price).toLocaleString()}` : null}
+            price={`Rs. ${Number(product.base_price).toLocaleString()}`}
+            originalPrice={product.original_price ? `Rs. ${Number(product.original_price).toLocaleString()}` : null}
             rating={4.8}
             reviewCount={Math.floor(Math.random() * 200 + 50)}
             badge={product.is_featured ? 'Bestseller' : null}

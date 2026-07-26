@@ -109,7 +109,7 @@ export function Footer() {
             </li>
           </ul>
           <div className="p-3 rounded-xl text-sm bg-[#9667E0]/10 border border-[#9667E0]/20 font-body text-[#EEEAF0]">
-            📦 Free delivery on orders above <strong className="font-semibold">PKR 2,000</strong>
+            📦 Free delivery on orders above <strong className="font-semibold">Rs. 2,000</strong>
           </div>
         </div>
       </div>

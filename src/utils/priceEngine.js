@@ -69,7 +69,7 @@ export function calculateDiscount(originalPrice, currentPrice) {
  * @returns {string} Formatted price string
  */
 export function formatPrice(price) {
-  return `PKR ${Number(price).toLocaleString()}`;
+  return `Rs. ${Number(price).toLocaleString()}`;
 }
 
 /**
@@ -82,5 +82,5 @@ export function formatPrice(price) {
 export function formatModifier(modifier) {
   const num = Number(modifier) || 0;
   if (num === 0) return '';
-  return num > 0 ? `(+PKR ${num.toLocaleString()})` : `(-PKR ${Math.abs(num).toLocaleString()})`;
+  return num > 0 ? `(+Rs. ${num.toLocaleString()})` : `(-Rs. ${Math.abs(num).toLocaleString()})`;
 }

@@ -41,11 +41,11 @@ export function ProductPreview({ data }) {
         
         <div className="flex items-end gap-3 mb-4">
           <span className="font-heading font-bold text-2xl text-[#9667E0]">
-            PKR {data.price?.toLocaleString()}
+            Rs. {data.price?.toLocaleString()}
           </span>
           {data.originalPrice && (
             <span className="font-ui text-[#7A6F9A] line-through mb-1">
-              PKR {data.originalPrice.toLocaleString()}
+              Rs. {data.originalPrice.toLocaleString()}
             </span>
           )}
         </div>

@@ -69,11 +69,11 @@ export function ProductCard({ product }) {
 
         <div className="flex items-center gap-2 mb-4">
           <span className="font-ui font-bold text-[#9667E0] text-[15px]">
-            PKR {product.price.toLocaleString()}
+            Rs. {product.price.toLocaleString()}
           </span>
           {product.originalPrice && (
             <span className="font-ui text-[12px] text-[#7A6F9A] line-through">
-              PKR {product.originalPrice.toLocaleString()}
+              Rs. {product.originalPrice.toLocaleString()}
             </span>
           )}
         </div>

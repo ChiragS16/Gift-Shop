@@ -152,7 +152,7 @@ export function BuilderTabs({ activeTab, setActiveTab, data, onUpdate, options, 
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-ui font-medium text-[#4A3F6B] mb-1.5">Base Price (PKR)</label>
+                <label className="block text-sm font-ui font-medium text-[#4A3F6B] mb-1.5">Base Price (Rs.)</label>
                 <input
                   type="number"
                   value={data.base_price || ''}
@@ -162,7 +162,7 @@ export function BuilderTabs({ activeTab, setActiveTab, data, onUpdate, options, 
                 />
               </div>
               <div>
-                <label className="block text-sm font-ui font-medium text-[#4A3F6B] mb-1.5">Original Price (PKR)</label>
+                <label className="block text-sm font-ui font-medium text-[#4A3F6B] mb-1.5">Original Price (Rs.)</label>
                 <input
                   type="number"
                   value={data.original_price || ''}

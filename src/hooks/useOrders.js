@@ -40,6 +40,67 @@ export function useUpdateOrderStatus() {
     mutationFn: ({ id, status }) => orderApi.updateStatus(id, status),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['orders'] });
+      queryClient.invalidateQueries({ queryKey: ['order'] });
+    },
+  });
+}
+
+/** Archive an order */
+export function useArchiveOrder() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id) => orderApi.archive(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders'] });
+    },
+  });
+}
+
+/** Unarchive an order */
+export function useUnarchiveOrder() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id) => orderApi.unarchive(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders'] });
+    },
+  });
+}
+
+/** Permanently delete an order */
+export function useDeleteOrder() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id) => orderApi.deleteOrder(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders'] });
+    },
+  });
+}
+
+/** Resend vendor email */
+export function useResendVendorEmail() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id) => orderApi.resendVendorEmail(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['order'] });
+    },
+  });
+}
+
+/** Resend customer email */
+export function useResendCustomerEmail() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id) => orderApi.resendCustomerEmail(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['order'] });
     },
   });
 }

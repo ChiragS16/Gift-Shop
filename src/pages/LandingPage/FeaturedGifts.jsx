@@ -12,8 +12,8 @@ const STATIC_FEATURED = [
     badge: 'Bestseller',
     rating: '4.9',
     reviewCount: '324',
-    price: 'PKR 1,299',
-    originalPrice: 'PKR 1,799'
+    price: 'Rs. 1,299',
+    originalPrice: 'Rs. 1,799'
   },
   {
     productName: 'Custom Engraved Gift Hamper',
@@ -21,8 +21,8 @@ const STATIC_FEATURED = [
     badge: 'New',
     rating: '4.8',
     reviewCount: '189',
-    price: 'PKR 2,899',
-    originalPrice: 'PKR 3,499'
+    price: 'Rs. 2,899',
+    originalPrice: 'Rs. 3,499'
   },
   {
     productName: 'Rose Gold Memory Box',
@@ -30,7 +30,7 @@ const STATIC_FEATURED = [
     badge: 'Trending',
     rating: '4.7',
     reviewCount: '92',
-    price: 'PKR 1,899'
+    price: 'Rs. 1,899'
   },
   {
     productName: 'Custom Birth Flower Print',
@@ -38,8 +38,8 @@ const STATIC_FEATURED = [
     badge: 'Sale',
     rating: '4.9',
     reviewCount: '450',
-    price: 'PKR 799',
-    originalPrice: 'PKR 999'
+    price: 'Rs. 799',
+    originalPrice: 'Rs. 999'
   },
   {
     productName: 'Luxury Ceramic Mug Set',
@@ -47,8 +47,8 @@ const STATIC_FEATURED = [
     badge: null,
     rating: '4.6',
     reviewCount: '78',
-    price: 'PKR 1,599',
-    originalPrice: 'PKR 1,999'
+    price: 'Rs. 1,599',
+    originalPrice: 'Rs. 1,999'
   },
   {
     productName: 'Personalised Jewellery Box',
@@ -56,8 +56,8 @@ const STATIC_FEATURED = [
     badge: 'Popular',
     rating: '4.8',
     reviewCount: '256',
-    price: 'PKR 2,199',
-    originalPrice: 'PKR 2,799'
+    price: 'Rs. 2,199',
+    originalPrice: 'Rs. 2,799'
   }
 ];
 
@@ -72,8 +72,8 @@ export function FeaturedGifts() {
         badge: p.is_featured ? 'Bestseller' : null,
         rating: '4.8',
         reviewCount: String(Math.floor(Math.random() * 200 + 80)),
-        price: `PKR ${Number(p.base_price).toLocaleString()}`,
-        originalPrice: p.original_price ? `PKR ${Number(p.original_price).toLocaleString()}` : null,
+        price: `Rs. ${Number(p.base_price).toLocaleString()}`,
+        originalPrice: p.original_price ? `Rs. ${Number(p.original_price).toLocaleString()}` : null,
         slug: p.slug,
       }))
     : STATIC_FEATURED;

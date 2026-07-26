@@ -194,7 +194,7 @@ export const CartPage = () => {
                       Apply
                     </button>
                   </div>
-                  <Button variant="primary" className="w-full mt-2 py-4 flex items-center justify-center gap-2 text-sm shadow-[0_4px_12px_rgba(26,16,51,0.15)]">
+                  <Button onClick={() => navigate('/checkout')} variant="primary" className="w-full mt-2 py-4 flex items-center justify-center gap-2 text-sm shadow-[0_4px_12px_rgba(26,16,51,0.15)]">
                     Proceed to Checkout
                     <ArrowRight className="w-4 h-4" />
                   </Button>

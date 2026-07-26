@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment files
+.env
+server/.env
+*.csv
+rzp-test-key.csv
+
+# Temporary customer uploads
+server/tmp-uploads/

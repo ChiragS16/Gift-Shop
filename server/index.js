@@ -6,6 +6,10 @@ import productRoutes from './routes/products.js';
 import categoryRoutes from './routes/categories.js';
 import orderRoutes from './routes/orders.js';
 import uploadRoutes from './routes/upload.js';
+import checkoutRoutes from './routes/checkout.js';
+import customerUploadRoutes from './routes/customerUpload.js';
+import { initCleanupCron } from './services/cleanupService.js';
+import { verifyConnection } from './config/email.js';
 
 dotenv.config();
 
@@ -28,6 +32,8 @@ app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/checkout', checkoutRoutes);
+app.use('/api/customer-upload', customerUploadRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -40,12 +46,20 @@ app.use(errorHandler);
 
 // ── Start Server ────────────────────────────────────────────────
 
-const server = app.listen(PORT, () => {
+const server = app.listen(PORT, async () => {
   console.log(`\n🎁 NS Gift Hub API running on http://localhost:${PORT}`);
   console.log(`📦 Products API: http://localhost:${PORT}/api/products`);
   console.log(`📂 Categories API: http://localhost:${PORT}/api/categories`);
   console.log(`🛒 Orders API: http://localhost:${PORT}/api/orders`);
-  console.log(`📸 Upload API: http://localhost:${PORT}/api/upload\n`);
+  console.log(`📸 Upload API: http://localhost:${PORT}/api/upload`);
+  console.log(`💳 Checkout API: http://localhost:${PORT}/api/checkout`);
+  console.log(`📎 Customer Upload API: http://localhost:${PORT}/api/customer-upload\n`);
+
+  // Initialize scheduled cleanup cron job
+  initCleanupCron();
+
+  // Verify email connection (non-blocking)
+  await verifyConnection();
 });
 
 // Graceful shutdown

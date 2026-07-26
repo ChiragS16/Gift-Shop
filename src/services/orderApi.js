@@ -12,4 +12,19 @@ export const orderApi = {
 
   /** Update order status */
   updateStatus: (id, status) => api.patch(`/orders/${id}/status`, { status }),
+
+  /** Archive an order */
+  archive: (id) => api.patch(`/orders/${id}/archive`),
+
+  /** Unarchive an order */
+  unarchive: (id) => api.patch(`/orders/${id}/unarchive`),
+
+  /** Permanently delete an archived order */
+  deleteOrder: (id) => api.delete(`/orders/${id}`),
+
+  /** Resend vendor email */
+  resendVendorEmail: (id) => api.post(`/orders/${id}/resend-vendor-email`),
+
+  /** Resend customer email */
+  resendCustomerEmail: (id) => api.post(`/orders/${id}/resend-customer-email`),
 };

@@ -127,7 +127,7 @@ export function Hero() {
               <span className="font-heading font-bold text-[13px] text-[#1A1033]">Bestseller</span>
             </div>
             <p className="font-body text-[11px] text-[#7A6F9A]">Photo Frame Set</p>
-            <p className="font-ui font-bold text-[13px] text-[#9667E0] mt-0.5">PKR 1,299</p>
+            <p className="font-ui font-bold text-[13px] text-[#9667E0] mt-0.5">Rs. 1,299</p>
           </motion.div>
 
           {/* Floating Badge 2: Just ordered by */}
